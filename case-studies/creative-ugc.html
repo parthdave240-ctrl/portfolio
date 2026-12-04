@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative and testing engine at Rotimatic — Parth Dave</title>
+<meta name="description" content="How I ran creative, UGC and influencer content for Rotimatic at $120K+ a month in ad spend: customer research, a weekly testing system, creator landing pages that converted 22% better, and the team behind it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Parth Dave">
+<meta property="og:title" content="Creative and testing engine at Rotimatic — Parth Dave">
+<meta property="og:url" content="https://portolan-gtm.netlify.app/case-studies/creative-ugc.html">
+<meta property="og:image" content="https://portolan-gtm.netlify.app/images/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site-nav.css?v=5">
+<link rel="stylesheet" href="/assets/case-study.css">
+<style>
+/* VOICE: Parth's portfolio case study voice: factual, numbers first, calm.
+   IDEA: the creative playbook as a working file: a loop you step through, tests you reveal, a wall of the actual content.
+   PICTURE: the content wall of real reels and videos is the centrepiece; the weekly loop opens the page.
+   COLOUR and TYPE: the site's white page, slate ink #0F172A, blue #2563EB for links and pills only, orange #EA580C for wins; Space Grotesk headings, Inter body.
+   LAYOUT: the site's 760px reading column; the content wall and landing pages break out to 1040px. */
+:root{color-scheme:light;--bg:#fff;--ink:#0f172a;--body:#334155;--mut:#64748b;--line:#e2e8f0;--acc:#2563eb;--acc-t:#1d4ed8;--acc-l:#eff6ff;--acc-p:#dbeafe;--win:#15803d;--win-l:#f0fdf4}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--acc-t)}
+h1,h2,h3,.big{font-family:'Space Grotesk',system-ui,sans-serif;font-weight:600;color:var(--ink)}
+h1{font-size:44px;line-height:1.15;letter-spacing:-.02em;margin-bottom:28px;text-wrap:balance}
+h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin-bottom:12px;text-wrap:balance}
+h3{font-size:18px;line-height:1.35;letter-spacing:-.01em}
+p{color:var(--body)}p+p{margin-top:12px}
+.sub,.quote,h1{max-width:820px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.wide{max-width:1040px;margin:0 auto 72px;padding:0 24px}
+main{padding:40px 0 24px}
+.back-link{display:inline-block;color:var(--acc-t);text-decoration:none;font-weight:600;font-size:14px;margin-bottom:24px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tagrow span{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--acc-p);color:var(--acc-t)}
+.tagrow span:first-child{background:var(--acc);color:#fff}
+.quote{border-left:3px solid var(--acc);padding-left:24px;font-style:italic;font-size:20px;line-height:1.6;color:var(--ink);margin-bottom:40px}
+.box{background:var(--acc-l);border-radius:12px;padding:22px 24px;margin-bottom:48px}
+.box h4{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc-t);margin-bottom:12px}
+.box dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 16px;font-size:15px}
+.box dt{font-weight:600}.box dd{color:var(--body)}
+.toc ol{columns:2;column-gap:32px;padding-left:20px;font-size:15px}.toc li{margin:3px 0}.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--acc-t)}
+section{margin-bottom:72px;scroll-margin-top:80px}
+.sub{font-size:18px;color:var(--body);margin-bottom:22px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:48px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:600;line-height:1.1;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.w{color:var(--win)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff}
+.card p{font-size:15px;margin-top:6px}
+.pill{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--acc-p);color:var(--acc-t);margin-bottom:10px}
+.pill.o{background:var(--win-l);color:var(--win)}
+.loop{border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+.loop svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}.node circle{fill:#fff;stroke:#cbd5e1;stroke-width:1.5;transition:fill .2s,stroke .2s}.node text{fill:var(--ink);font:600 12.5px Inter,sans-serif}
+.node.on circle{fill:var(--ink);stroke:var(--ink)}.node.on text{fill:#fff}
+.note b{display:block;font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin-bottom:6px}.note p{font-size:15px}
+.note small{display:block;color:var(--mut);font-size:13px;margin-top:12px}
+.bars{display:grid;gap:16px;margin-top:12px}
+.lab{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--body)}.lab b{color:var(--win);white-space:nowrap}
+.track{height:10px;background:#f1f5f9;border-radius:5px;overflow:hidden;margin-top:5px}.track i{display:block;height:100%;border-radius:5px;background:#94a3b8;width:0;transition:width 1s ease}.track.n i{background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button.chip{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--body);cursor:pointer}
+button.chip:hover{border-color:#94a3b8}
+button.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--body)}
+td:first-child{font-weight:600;color:var(--ink)}
+.pane{display:none}.pane.on{display:block}.pane ul{padding-left:20px;margin-top:8px}.pane li{margin-top:8px;color:var(--body);font-size:15px}
+.grp{padding-top:28px;margin-top:28px;border-top:1px solid var(--line)}.grp:first-child{border-top:0;margin-top:8px;padding-top:0}
+.grp-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:16px}
+.grp-h h3 span{font-family:Inter,sans-serif;font-size:13px;font-weight:600;color:var(--mut);margin-left:6px}.grp-h p{font-size:14px;color:var(--mut)}
+.wall{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:10px;scrollbar-width:thin}
+.wall .v{flex:0 0 150px;scroll-snap-align:start}
+.wall-yt .v{flex-basis:300px}
+.v{display:block;text-decoration:none;color:var(--ink)}
+.v .th{position:relative;border-radius:12px;overflow:hidden;background:#f1f5f9;aspect-ratio:9/16}
+.v.yt .th{aspect-ratio:16/9}
+.v img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.v:hover img{transform:scale(1.03)}
+.v .tag{position:absolute;left:10px;top:10px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.94);color:var(--ink);padding:3px 8px;border-radius:999px}
+.v .src{position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:600;background:rgba(15,23,42,.82);color:#fff;padding:3px 8px;border-radius:999px}
+.v b{display:block;font-size:14px;line-height:1.35;margin-top:10px}
+.v span.d{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.step{display:inline-block;font-size:12px;font-weight:700;color:var(--acc-t);background:var(--acc-l);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.h3s{margin:36px 0 12px}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.intro{max-width:none}
+.lps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lp{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.lp-img{height:280px;background:#fbf1ec;display:flex;align-items:center;justify-content:center;padding:14px;border-bottom:1px solid var(--line)}
+.lp-img img{max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:6px;box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.lp figcaption{padding:16px 18px 18px}.lp figcaption p{font-size:15px;margin-top:6px}
+.tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.t{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.t .pill{align-self:flex-start;margin-bottom:0}
+.t .q{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;line-height:1.35;color:var(--ink)}
+.t .opts{display:grid;gap:8px}
+.t .opt{display:flex;align-items:center;gap:10px;text-align:left;font:500 15px/1.4 Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer;transition:border-color .2s,background .2s}
+.t .opt:hover{border-color:#94a3b8}
+.t .opt i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #cbd5e1;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center;color:var(--mut)}
+.t.done .opt{cursor:default}
+.t.done .opt.win{border-color:var(--win);background:var(--win-l)}.t.done .opt.win i{background:var(--win);border-color:var(--win);color:#fff}
+.t.done .opt.lose{color:var(--mut)}
+.t .out{display:none;border-top:1px solid var(--line);padding-top:12px}.t.done .out{display:block}
+.t .out .m{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:600;line-height:1.15;color:var(--win)}
+.t .out p{font-size:14px;margin-top:4px}
+.t .verdict{font-size:13px;font-weight:600;color:var(--mut)}
+.callout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--win-l);border-radius:12px;padding:22px 24px;margin-bottom:20px}
+.big{font-size:52px;line-height:1;color:var(--win)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--mut);font-size:14px}
+@media(max-width:760px){.tests{grid-template-columns:minmax(0,1fr)}.lps,.cards.three{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}h2{font-size:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.loop{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.toc ol{columns:1}}
+@media(max-width:560px){.cards,.team{grid-template-columns:minmax(0,1fr)}.box dl{grid-template-columns:minmax(0,1fr);gap:2px}.box dd{margin-bottom:10px}.callout{grid-template-columns:minmax(0,1fr)}.vs{grid-template-columns:minmax(0,1fr)}.wall .v{flex-basis:140px}.wall-yt .v{flex-basis:260px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="sn">
+  <div class="sn-in">
+    <a class="sn-brand" href="/">Parth Dave</a>
+    <div class="sn-links" role="navigation" aria-label="Main">
+      <a href="/case-studies/" class="on">Case studies</a>
+      <a href="/ai-gtm-systems/" class="ai-hl">AI GTM systems</a>
+      <div class="sn-dd"><span class="sn-dd-t" tabindex="0">Industry <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg></span><div class="sn-dd-m"><a href="/industry/d2c-growth/">D2C Growth</a></div></div>
+      <a href="/#engage">Engagement options</a>
+    </div>
+    <a class="sn-cta" href="https://cal.id/parth-dave" target="_blank" rel="noopener">Book a call →</a>
+    <details class="sn-menu">
+      <summary aria-label="Menu"><span></span></summary>
+      <div class="sn-panel" role="navigation" aria-label="Main">
+        <a href="/case-studies/" class="on">Case studies</a>
+        <a href="/ai-gtm-systems/" class="ai-hl">AI GTM systems</a>
+        <span class="sn-pl">Industry</span>
+        <a href="/industry/d2c-growth/" class="sn-sub">D2C Growth</a>
+        <a href="/#engage">Engagement options</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <a class="back-link" href="/case-studies/">← All case studies</a>
+  <div class="tagrow"><span>D2C</span><span>Creative / UGC / Paid media</span></div>
+  <h1>The creative and testing engine that let Rotimatic double ad spend and hold 6.8x ROAS</h1>
+  <p class="quote">"A $1,400 kitchen robot, a research-heavy buyer, and ad spend doubling into peak season. Every week the account needed new creative that people believed."</p>
+  <div class="stats">
+    <div class="stat"><b>$15.4M</b><span>Sales, Jun 2025 to Mar 2026</span></div>
+    <div class="stat"><b>15 to 20</b><span>New ad variants a week</span></div>
+    <div class="stat"><b class="w">+22%</b><span>Conversion, creator-led pages</span></div>
+    <div class="stat"><b>6.8x</b><span>ROAS held while spend doubled</span></div>
+  </div>
+  <div class="box"><h4>The 60-second version</h4><dl>
+    <dt>The challenge</dt><dd>Rotimatic sells a $1,400 roti maker direct on Shopify. Ad spend had to double into peak season without efficiency collapsing.</dd>
+    <dt>The engine</dt><dd>Customer research, briefs with several hooks, 15 to 20 new ad variants a week, one variable per test, winners turned into landing pages.</dd>
+    <dt>What won</dt><dd>Unscripted UGC: real customers and creators in their own kitchens, in their own words. Creator-led pages converted 22% better than brand pages.</dd>
+    <dt>My role</dt><dd>I owned creative alongside paid media, working with video editors, static ad producers, videographers, a UGC agency, creative agencies and creators.</dd>
+  </dl></div>
+  <div class="box toc"><h4>How this case study reads</h4><ol>
+    <li><a href="#challenge">The challenge</a></li><li><a href="#engine">The creative and testing engine</a></li><li><a href="#content">The content it produced</a></li><li><a href="#funnel">Where the content ran</a></li><li><a href="#tests">What the tests taught us</a></li><li><a href="#results">Results</a></li><li><a href="#team">The team</a></li>
+  </ol></div>
+
+  <section id="challenge">
+    <span class="step">1 · The challenge</span>
+    <h2>At $120K+ a month in spend, creative decided performance</h2>
+    <p class="sub">Rotimatic sells a $1,400 roti maker across the US, Canada, UK, Australia, UAE and Europe, and launched India from zero in August 2025. It is a research-heavy purchase, so ads had to build trust before anyone reached checkout. Monthly spend doubled into peak season, peaking at $157.6K in October.</p>
+    <div class="cards">
+      <div class="card"><span class="pill">Paid media, Jul vs Nov 2025</span><div class="bars" id="bars"></div><p style="margin-top:14px">ROAS moved only from 7.31x to 6.80x and CAC from $177 to $188: the growth was not just bought.</p></div>
+      <div class="card"><span class="pill o">Why creative</span><h3>At this scale, creative is the lever</h3><p>A creative that converts slightly better is worth more than any bid or budget change. Ads also tire quickly when spend doubles, so the account needed fresh winners every week.</p><p>That is why I owned creative alongside the media.</p></div>
+    </div>
+  </section>
+
+  <section id="engine">
+    <span class="step">2 · The engine</span>
+    <h2>A weekly loop: research, brief, produce, test, learn</h2>
+    <p class="sub">Every decision started from customer research, not a content calendar, and every test changed one thing at a time.</p>
+    <div class="loop">
+      <svg id="loopSvg" viewBox="0 0 360 300" role="img" aria-label="Weekly creative loop: research, brief, produce, test, learn"></svg>
+      <div class="note" id="loopNote" aria-live="polite"></div>
+    </div>
+    <h3 class="h3s">What the research told us: three insights from 10 to 15 customer interviews</h3>
+    <div class="cards three">
+      <div class="card"><span class="pill">Insight 1</span><h3>A daily chore, not a luxury</h3><p>Messaging moved from premium gadget to everyday solution.</p></div>
+      <div class="card"><span class="pill">Insight 2</span><h3>Help is relied on, not reliable</h3><p>The angle became rotis on your schedule, not replacing the cook.</p></div>
+      <div class="card"><span class="pill">Insight 3</span><h3>The puff is non-negotiable</h3><p>Every creative showed proof on camera: steam, softness, tearing the roti.</p></div>
+    </div>
+    <h3 class="h3s">Who we wrote for: customer avatars and their hooks</h3>
+    <div class="chips" id="avTabs"></div>
+    <div class="card" id="avPane" aria-live="polite"></div>
+    <h3 class="h3s">How the content was made: the UGC and influencer program</h3>
+    <div class="chips" id="ugcTabs"></div>
+    <div class="card" id="ugc">
+      <div class="pane" data-p="Sourcing"><h3>Three routes, chosen by what each brief needed</h3><ul><li><b>Influencer partnerships</b>, mostly micro and nano creators whose audiences matched our buyers: Indian families abroad, busy parents, home cooks.</li><li><b>UGC agencies in India</b>, producing creator content for the US, Australia and Europe.</li><li><b>Freelance creators</b> found on platforms like Upwork, for specific profiles or extra volume.</li><li>The profile that worked best: Indian women, often in diaspora homes, who make rotis every day. Relatable, not polished.</li></ul></div>
+      <div class="pane" data-p="Briefing"><h3>Insight first, delivery left natural</h3><ul><li>Every brief set the angle, the problem the creator speaks to, and the must-show moments: the puff, the steam, tearing the roti.</li><li>Several hook options for the first seconds, so one shoot produced several testable ads.</li><li>Creators spoke in their own words. Scripted delivery read as an ad and lost.</li></ul></div>
+      <div class="pane" data-p="Producing"><h3>Raw footage into a weekly test pipeline</h3><ul><li>Editors cut footage into variants: different hooks, openings, captions and lengths.</li><li>15 to 20 new variants a week, each briefed from the previous week's results.</li><li>Winning hooks went into the next briefs, and the best creator videos became dedicated landing pages.</li></ul></div>
+      <div class="pane" data-p="What worked"><h3>Three lessons</h3><ul><li><b>Natural beat scripted.</b> Real women making rotis in their own kitchens beat polished brand content.</li><li><b>The creator's own problem, not the brand's pitch.</b> "How I finally fixed my roti-making struggles in the US" framed the product as her solution. Pages built around this converted 22% better.</li><li><b>Visual proof over claims.</b> Every video showed the roti puffing and the steam on camera.</li></ul></div>
+    </div>
+  </section>
+</div>
+
+<section id="content" class="wide">
+  <div class="intro"><span class="step">3 · The content</span><h2>What the engine produced</h2><p class="sub">Real customers, creators, product and brand films from Rotimatic's Instagram and YouTube. Tap any card to watch it.</p></div>
+  <div id="lib"></div>
+</section>
+
+<div class="wrap">
+  <section id="funnel" style="margin-bottom:0">
+    <span class="step">4 · Where it ran</span>
+    <h2>Content matched to every stage of the funnel</h2>
+    <p class="sub">Each campaign had its own job, audience and content, rather than one ad shown to everyone. Filter by stage.</p>
+    <div class="chips" id="campChips"></div>
+    <table class="stack"><thead><tr><th>Campaign</th><th>Audience</th><th>Content</th><th>Example</th></tr></thead><tbody id="campBody"></tbody></table>
+  </section>
+</div>
+
+<section class="wide">
+  <div class="intro"><h3 class="h3s">The best creative became its own landing page</h3><p style="font-size:15px;margin-bottom:16px">Pages were matched to the audience's stage, built on Shopify and tested in sequence.</p></div>
+  <div class="lps">
+    <figure class="lp"><div class="lp-img"><img src="/images/creative-ugc/influencer.jpg" alt="Influencer-led landing page: Roti-making for families abroad is too much struggle. Here's how I solved it." loading="lazy"></div><figcaption><span class="pill o">+22% conversion</span><h3>Influencer-led page</h3><p>"I was tired of sacrificing my evenings and serving frozen rotis." The creator's own problem leads into a weekend offer.</p></figcaption></figure>
+    <figure class="lp"><div class="lp-img"><img src="/images/creative-ugc/ugc.jpg" alt="Customer UGC landing page: How I manage two kids, and fresh rotis for my family every single day" loading="lazy"></div><figcaption><span class="pill">Warm traffic</span><h3>Customer UGC page</h3><p>A mother's own footage, trust badges and a modest offer that isn't led by a discount.</p></figcaption></figure>
+    <figure class="lp"><div class="lp-img"><img src="/images/creative-ugc/founder.jpg" alt="Founder live demo booking page with Pranoti Nagarkar" loading="lazy"></div><figcaption><span class="pill">Warm traffic</span><h3>Founder demo booking</h3><p>An exclusive live demo hosted by founder Pranoti Nagarkar. Access and proof beat a bigger discount.</p></figcaption></figure>
+  </div>
+  <div class="cards three" style="margin-top:16px">
+    <div class="card"><h3>Priority page</h3><p>Story stripped out for returning visitors: <b class="w">13.8%</b> add-to-cart vs 5.6%, and about 2.3% vs 1.0% conversion.</p></div>
+    <div class="card"><h3>Campaign-moment pages</h3><p>Diwali, Black Friday and Karwa Chauth pages, swapped in for each moment.</p></div>
+    <div class="card"><h3>Demo lead capture</h3><p>A recorded demo behind a short form, with a $50 code, feeding email nurture.</p></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="tests">
+    <span class="step">5 · What the tests taught us</span>
+    <h2>Framing the purchase as a decision beat discounts</h2>
+    <p class="sub">Five tests from the engine. Pick the version you think won.</p>
+    <div class="tests" id="testList"></div>
+  </section>
+
+  <section id="results">
+    <span class="step">6 · Results</span>
+    <h2>Spend doubled, efficiency held</h2>
+    <div class="callout"><div class="big">+22%</div><div><h3>Creator-led landing pages vs brand-produced pages</h3><p style="font-size:15px">The clearest single content-format result of the engagement, and why natural, unscripted creator content became the standard.</p></div></div>
+    <table class="stack"><thead><tr><th>Area</th><th>Result</th></tr></thead><tbody>
+      <tr><td>Total sales</td><td>$15.4M across 12,907 orders, $1,195 blended AOV (Jun 2025 to Mar 2026)</td></tr>
+      <tr><td>Paid scale-up</td><td>Spend $60.8K to $125.8K a month; paid revenue $445K to $857K; ROAS 7.3x to 6.8x; CAC up 6% (Jul to Nov 2025)</td></tr>
+      <tr><td>Priority page</td><td>13.8% vs 5.6% add-to-cart; about 2.3% vs 1.0% conversion</td></tr>
+      <tr><td>Warranty checkout</td><td>Attach rate from 43 to 44% up to 52 to 53%</td></tr>
+      <tr><td>Black Friday 2025</td><td>Biggest revenue day of the year, $337.9K</td></tr>
+      <tr><td>Email</td><td>$1.74M from 285 campaigns; 41.9% median open rate (Aug 2024 to May 2025)</td></tr>
+      <tr><td>India launch</td><td>Sessions up 239%, orders up 91%, about $298K in sales; conversion missed target, traced to brand trust</td></tr>
+      <tr><td>Organic</td><td>103 posts, organic clicks up 42%, AI search traffic more than tripled (Jun 2025 to May 2026)</td></tr>
+    </tbody></table>
+    <p style="margin-top:14px;font-size:15px">More detail: <a href="/case-studies/scaling-spend">Scaling spend</a> · <a href="/case-studies/turning-email">Email</a> · <a href="/case-studies/launching-india">India launch</a> · <a href="/case-studies/lifecycle-journey">Lifecycle</a></p>
+  </section>
+
+  <section id="team">
+    <span class="step">7 · The team</span>
+    <h2>Who made it, every week</h2>
+    <p class="sub">I set the strategy, wrote the briefs and decided what shipped.</p>
+    <div class="team" id="teamGrid"></div>
+    <div class="card" style="margin-top:16px"><span class="pill">The network I bring now</span><p style="margin-top:0">Video editors, static designers, motion designers and web designers based in Mumbai, plus creative production agencies there and UGC agencies in India. Freelance creators through platforms like Upwork, and specialist partners where they help, such as an SEO agency and an outside Meta specialist.</p></div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">Parth Dave · GTM and growth operator · <a href="https://cal.id/parth-dave">Book a call</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chipSet=(el,items,cur,attr)=>{el.innerHTML=items.map(i=>`<button class="chip" data-v="${esc(i[0])}" aria-pressed="${i[0]===cur}">${esc(i[1]||i[0])}</button>`).join('')};
+const press=(el,v)=>el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+
+const steps=[['Research','Customer interviews, reviews and comments. Find the insight and the avatar before writing anything.'],['Brief','Angle, problem, must-show moments and several hooks for the first seconds. Delivery left natural.'],['Produce','Creators, agencies and editors turn one shoot into many variants: hooks, openings, captions, lengths.'],['Test','15 to 20 new variants a week, one variable per test, read at campaign and landing-page level.'],['Learn','Winners brief the next round and become landing pages. Budget moves to them in real time.']];
+const cx=180,cy=150,r=105,pts=steps.map((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+let svg='<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#94a3b8"/></marker></defs>';
+pts.forEach((p,i)=>{const q=pts[(i+1)%5],dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy),u=[dx/d,dy/d];svg+=`<path d="M${p[0]+u[0]*38} ${p[1]+u[1]*38}L${q[0]-u[0]*40} ${q[1]-u[1]*40}" stroke="#94a3b8" stroke-width="1.25" fill="none" marker-end="url(#ar)"/>`});
+svg+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#64748b" style="font:600 13px Inter">Every week</text>`;
+steps.forEach((s,i)=>{const[x,y]=pts[i];svg+=`<g class="node" data-i="${i}" tabindex="0" role="button" aria-label="${s[0]}"><circle cx="${x}" cy="${y}" r="34"/><text x="${x}" y="${y+4}" text-anchor="middle">${s[0]}</text></g>`});
+$('#loopSvg').innerHTML=svg;
+const setStep=i=>{document.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',+n.dataset.i===i));$('#loopNote').innerHTML=`<b>${i+1}. ${esc(steps[i][0])}</b><p>${esc(steps[i][1])}</p><small>Tap a step in the loop</small>`};
+let cur=0,timer=null;setStep(0);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{cur=(cur+1)%5;setStep(cur)},3500);
+document.querySelectorAll('.node').forEach(n=>{const go=()=>{clearInterval(timer);cur=+n.dataset.i;setStep(cur)};n.addEventListener('click',go);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+
+const bars=[['Paid spend','$60.8K','$125.8K',60.8,125.8,'+107%'],['Paid revenue','$444.8K','$857.4K',444.8,857.4,'+93%'],['Paid orders','343','668',343,668,'+95%']];
+$('#bars').innerHTML=bars.map(b=>`<div><div class="lab"><span><b style="color:var(--ink)">${b[0]}</b></span><b>${b[5]}</b></div><div class="track"><i data-w="${b[3]/b[4]*100}"></i></div><div class="track n"><i data-w="100"></i></div><div class="lab" style="font-size:12px;color:var(--mut);margin-top:3px"><span>Jul ${b[1]}</span><span>Nov ${b[2]}</span></div></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.track i').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.3});io.observe($('#bars'));
+
+const av=[['Indian women abroad','Diaspora households who miss home food and make rotis every evening','"How I finally fixed my roti-making struggles in the US": the creator\'s own problem, solved'],['Working couple with kids','30 to 40, dual income, 1 to 2 school-going kids','Hot rotis at 6am or 10pm without waiting on help'],['Elderly parents','55+, often living apart from adult children','One-touch fresh rotis without depending on anyone'],['NRI family, gifting','NRIs in the US, UK, Canada and Singapore buying for family in India','A premium, practical gift that solves a daily hassle'],['Health and tech-savvy','28 to 45, fitness and ingredient conscious','Control over oil, thickness and flour']];
+const avT=$('#avTabs');chipSet(avT,av.map(a=>[a[0]]),av[0][0]);
+const showAv=v=>{press(avT,v);const a=av.find(x=>x[0]===v);$('#avPane').innerHTML=`<h3>${esc(a[0])}</h3><p><b style="color:var(--ink)">Who:</b> ${esc(a[1])}</p><p><b style="color:var(--ink)">Hook:</b> ${esc(a[2])}</p>`};
+avT.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showAv(b.dataset.v)});showAv(av[0][0]);
+
+const camp=[['Prospecting (Meta)','Cold','People new to the brand','Story-led UGC and creator videos, no price','Creators framing their own problem, like cooking rotis abroad'],['High-intent search (Google)','Hot','People searching for a roti maker','Search copy and product-proof assets','The efficiency backbone, about 10x ROAS in peak season'],['Retargeting (Meta)','Warm','Visitors and engaged viewers','Testimonials, reviews, founder demo, trust badges','"How I manage two kids and fresh rotis every day"'],['Cart recovery','Hot','Cart abandoners','Decision-framed offers, plus email, WhatsApp and calls within 2 hours','"Own Rotimatic for $1,599 today only"'],['Festive and cultural moments','Moments','All stages','Moment-specific creative and landing pages','Diwali, Black Friday, Karwa Chauth, Valentine\'s Day, Mother\'s Day'],['Influencer and creator','Cold','Cold and warm','Creator videos, then creator landing pages','Pages that converted 22% better than brand pages'],['Market launch (India)','Cold','New market, 35 to 60','Influencer, product proof and a second persona, weekly','Launched with an Independence Day campaign'],['Promo windows','Warm','Warm and high intent','Unit-based scarcity and offer creative','"Only 51 units left at this price"']];
+const cC=$('#campChips');chipSet(cC,[['All'],['Cold'],['Warm'],['Hot','High intent'],['Moments']],'All');
+const drawCamp=v=>{press(cC,v);$('#campBody').innerHTML=camp.filter(c=>v==='All'||c[1]===v).map(c=>`<tr><td>${esc(c[0])}</td><td>${esc(c[2])}</td><td>${esc(c[3])}</td><td>${esc(c[4])}</td></tr>`).join('')};
+cC.addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawCamp(b.dataset.v)});drawCamp('All');
+
+const uT=$('#ugcTabs');chipSet(uT,[['Sourcing'],['Briefing'],['Producing'],['What worked']],'Sourcing');
+const showU=v=>{press(uT,v);document.querySelectorAll('#ugc .pane').forEach(p=>p.classList.toggle('on',p.dataset.p===v))};
+uT.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showU(b.dataset.v)});showU('Sourcing');
+
+const tests=[['Meta ads, Black Friday','Which offer drove more sales?','"Save $200"','"Own Rotimatic for $1,599 today only"','Higher CTR and conversion','Framing the purchase as a decision beat framing it as a discount.'],['Launch email','Which email got more clicks?','A discount-led send','A plain note in the founder\'s voice','12.8% click rate','About 20x the campaign median, and $43.3K in revenue from one send.'],['Diwali landing page','Which angle converted better?','"Fresh rotis, anytime"','"Healthy rotis"','3.50% vs 2.88% add-to-cart','"Fresh" pulled far more traffic, but "healthy" converted better in both October and November.'],['Recurring sales','Which urgency worked better?','A countdown timer','"Only 51 units left at this price"','Faster conversion','Timers lost their pull once customers had seen them a few times; a fixed number of units did not.'],['Checkout','Which warranty copy sold more cover?','"+2 years additional warranty"','"Zero repair stress for 3 full years, just 27 cents a day"','43% to 53% attach rate','A lever that touches every order: benefit-led copy, a recommended tier and clear pricing.']];
+$('#testList').innerHTML=tests.map((t,i)=>{const o=i%2?[[3,'win'],[2,'lose']]:[[2,'lose'],[3,'win']];return `<div class="t" id="t${i}"><span class="pill">${esc(t[0])}</span><div class="q">${esc(t[1])}</div><div class="opts">${o.map((x,j)=>`<button class="opt ${x[1]}" data-t="${i}"><i>${'AB'[j]}</i><span>${esc(t[x[0]])}</span></button>`).join('')}</div><div class="out"><div class="verdict"></div><div class="m">${esc(t[4])}</div><p>${esc(t[5])}</p></div></div>`}).join('')+'<div class="t"><span class="pill">Email</span><div class="q">The same principle in email</div><p style="font-size:15px">Klaviyo email, which I ran from August 2024, earned $1.74M in attributed revenue from 285 campaigns at a 41.9% median open rate. The 39 campaigns built around cultural moments drove 22% of email revenue from 14% of sends. Sales calls used the same language: "you\'re set to own it today", not "here\'s your $200 off".</p></div>';
+$('#testList').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const t=$('#t'+b.dataset.t);if(t.classList.contains('done'))return;t.classList.add('done');t.querySelector('.win i').textContent='✓';t.querySelector('.verdict').textContent=b.classList.contains('win')?'You picked the winner':'The other one won'});
+const IG='https://www.instagram.com/',YT='https://www.youtube.com/watch?v=';
+const lib=[
+['Customer UGC','ig-chethana','Chethana\'s first reaction','"Hot, fresh, amazing rotis and as many as you want!"',IG+'rotimatic/reel/DXmt7o4l60W/'],
+['Customer UGC','ig-farhome','Bhavin, Auckland','"It feels special to have rotis made for you" when far from home',IG+'rotimatic/reel/DWxvUWwlhPn/'],
+['Customer UGC','ig-tenten','Rohan, Auckland','"I would rate this 10/10": the long-term value case',IG+'rotimatic/reel/DWHQ7nODLnG/'],
+['Customer UGC','ig-medha','Medha, Bangalore','Soft, tasty ragi rotis from a recipe beta user',IG+'rotimatic/reel/DWLZrfACQwk/'],
+['Customer UGC','ig-kid','Vivaan, 8, makes his own rotis','Ease of use, shown by a child',IG+'rotimatic/reel/DXod5oejQ5F/'],
+['Customer UGC','ig-flex','Rajiv, USA','"Useful and timesaving machine"',IG+'rotimatic/reel/DTdVgj6DP9f/'],
+['Customer UGC','yt-eyEoo_wa6HY','#RotiChefChallenge','A UGC challenge that turned customers and their kids into content',YT+'eyEoo_wa6HY'],
+['Customer UGC','yt-F-1w4SofM48','Kids test it for the first time','"Rotis exactly like how our mama makes!"',YT+'F-1w4SofM48'],
+['Customer UGC','yt-9Iqo1VkYZ6Y','A real user on busy parenting','Why it saves time for busy parents',YT+'9Iqo1VkYZ6Y'],
+['Influencer','ig-sarika','@sarika_in_america','"America me roti banane ki machine": her routine in the US, in Hindi',IG+'sarika_in_america/reel/DBThFoRpQkQ/'],
+['Influencer','ig-twins','@twinsbymyside','A mom juggling kids, workouts and meals',IG+'twinsbymyside/reel/DUZjaRskSLT/'],
+['Influencer','ig-l4c','@looking4somecooking','"I love cooking but don\'t enjoy making rotis"',IG+'looking4somecooking/reel/DFfdXV8OV-4/'],
+['Influencer','ig-madhuri','@madhuridesai22','"Making rotis is now easier than ever", with her own code',IG+'madhuridesai22/reel/DEC_KpZPL3H/'],
+['Influencer','ig-spice','@spicegirlkitchen','Leftovers for lunch, but the roti is always fresh',IG+'spicegirlkitchen/reel/DTyWQEpAdPx/'],
+['Influencer','ig-sv','YouTuber SV','"It\'s very hard to live without Rotimatic now"',IG+'rotimatic/reel/DXbtADlDWF_/'],
+['Influencer','ig-momic','@momicamruta','A retro romance skit with the "roti robot"',IG+'momicamruta/reel/DT11qiCifOB/'],
+['Influencer','yt-u8BzEo2-riw','Farah Khan and Neha Dhupia','Celebrity creator collab for the India launch',YT+'u8BzEo2-riw'],
+['Product','ig-sensors','"Boxing with your dough?"','Trained on 250+ million rotis, 15+ tactile sensors',IG+'rotimatic/reel/DVLd82lDsVc/'],
+['Product','ig-puff','The perfect puff','"No burn, even on high roast"',IG+'rotimatic/reel/DVgid8JCXsf/'],
+['Product','yt-U8nmrkoE0g4','Founder demo','How to make rotis, by founder Pranoti Nagarkar',YT+'U8nmrkoE0g4'],
+['Brand','ig-years','How the first roti robot was born','17 years, 11 prototypes',IG+'rotimatic/reel/DVwKXEyifZT/'],
+['Brand','ig-firstbite','The first bite says it all','The taste of home',IG+'rotimatic/reel/DTvT8Hsidpo/'],
+['Brand','ig-womens','Women\'s Day','"The one making sure everyone eats well before she does"',IG+'rotimatic/reel/DVlrXUzjMtC/'],
+['Brand','yt-BMFQr57AdtY','The taste of home, recreated','Brand film: tradition meets technology',YT+'BMFQr57AdtY'],
+['Brand','yt-U0brwYz-A40','Brings your family together','Brand film: togetherness as the benefit',YT+'U0brwYz-A40']];
+const card=(l,yt)=>`<a class="v${yt?' yt':''}" href="${esc(l[4])}" target="_blank" rel="noopener"><div class="th"><img src="/images/creative-ugc/${esc(l[1])}.jpg" alt="${esc(l[2])}" loading="lazy"><span class="src">${yt?'YouTube':'Instagram'} ↗</span>${yt?`<span class="tag">${esc(l[0])}</span>`:''}</div><b>${esc(l[2])}</b><span class="d">${esc(l[3])}</span></a>`;
+const groups=[['Customer UGC','Real owners talking to camera: the format that beat polished brand content.',l=>l[0]==='Customer UGC'&&!l[1].startsWith('yt')],['Influencer reels','Micro and nano creators showing their own routines, plus collabs and skits.',l=>l[0]==='Influencer'&&!l[1].startsWith('yt')],['Product and brand reels','Visual proof of the product and the emotional story behind it.',l=>(l[0]==='Product'||l[0]==='Brand')&&!l[1].startsWith('yt')],['Long-form on YouTube','Challenge campaigns, first reactions, a celebrity collab, the founder demo and brand films.',l=>l[1].startsWith('yt')]];
+$('#lib').innerHTML=groups.map(g=>{const yt=g[0].startsWith('Long');const items=lib.filter(g[2]);return `<div class="grp"><div class="grp-h"><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p></div><div class="wall${yt?' wall-yt':''}">${items.map(l=>card(l,yt)).join('')}</div></div>`}).join('');
+
+const team=[['Video editors','Cut raw footage into ad variants: hooks, openings, captions, lengths'],['Static ad producers','Static ads and carousels for prospecting, retargeting and offers'],['Videographers','Product, brand and customer shoots'],['UGC agency','Creator content from India for the US, Australia and Europe'],['Creative agencies','Larger brand and campaign production'],['Influencers and creators','Micro and nano creator videos, collabs and challenge entries']];
+$('#teamGrid').innerHTML=team.map(t=>`<div class="card"><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
