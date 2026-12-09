@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gong revenue operations case study: from call recording to deal governance — Parth Dave</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Parth Dave">
+  <meta property="og:title" content="Gong rollout: from call recording to deal governance — Parth Dave">
+  <meta property="og:description" content="How I took a B2B SaaS company from a call recorder to deal visibility: a full Gong implementation wired to HubSpot, 87% of customer meetings recorded, and call data feeding marketing.">
+  <meta property="og:url" content="https://portolan-gtm.netlify.app/case-studies/gong-revenue-operations.html">
+  <meta property="og:image" content="https://portolan-gtm.netlify.app/images/og-image.png">
+  <link rel="canonical" href="https://portolan-gtm.netlify.app/case-studies/gong-revenue-operations.html">
+<meta name="description" content="How I led the evaluation and rollout of Gong at a B2B SaaS company: choosing a full implementation over a recording-only pilot, wiring it to HubSpot, and building rep-level recording coverage reporting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#FFFFFF;--surface:#FFFFFF;--accent:#2563EB;--accent-light:#EFF6FF;--accent-tint:#DBEAFE;--ink:#0F172A;--muted:#64748B;--border:#E2E8F0;--warm:#F8FAFC}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  nav.top{position:sticky;top:0;height:64px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:100;display:flex;align-items:center}
+  nav.top .wrap{display:flex;justify-content:space-between;align-items:center}
+  nav.top a{font-weight:600;font-size:16px;text-decoration:none;color:var(--ink)}
+  nav.top a:hover{color:var(--accent)}
+  nav.top .links{display:flex;gap:24px;font-size:14px}
+  .wrap{max-width:820px;width:100%;margin:0 auto;padding:0 24px}
+  .wide{max-width:1040px}
+  @media(max-width:390px){.wrap{padding:0 16px}}
+  main{padding:48px 0 64px}
+  @media(max-width:768px){main{padding-top:32px}}
+  .back-link{display:inline-flex;gap:8px;color:var(--accent);text-decoration:none;font-weight:600;font-size:14px;margin-bottom:24px}
+  .back-link:hover{text-decoration:underline}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .tag-row span{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .tag-row .primary{background:var(--accent);color:#fff}
+  .tag-row .secondary{background:var(--accent-tint);color:var(--accent)}
+  h1.headline{font-family:'Fraunces',Georgia,serif;font-size:48px;font-weight:600;line-height:1.1;margin-bottom:20px;letter-spacing:-.01em}
+  @media(max-width:768px){h1.headline{font-size:32px}}
+  .lede{font-size:20px;color:var(--muted);line-height:1.55;margin-bottom:32px}
+  @media(max-width:768px){.lede{font-size:18px}}
+  h2{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:600;line-height:1.2;margin:72px 0 12px}
+  @media(max-width:768px){h2{font-size:24px;margin-top:52px}}
+  h3{font-size:18px;font-weight:600;margin:28px 0 8px}
+  p{margin-bottom:16px}
+  .sub{color:var(--muted);margin-bottom:20px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:block}
+  ul.clean{margin:0 0 16px 22px}
+  ul.clean li{margin-bottom:8px}
+
+  /* hero band */
+  .hero-art{background:linear-gradient(135deg,#1E3A8A 0%,#2563EB 55%,#60A5FA 100%);border-radius:20px;padding:36px 32px;margin:8px 0 32px;color:#fff;position:relative;overflow:hidden}
+  .hero-art::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .hero-art::before{content:"";position:absolute;right:80px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.05)}
+  .hero-art .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.75;margin-bottom:10px}
+  .hero-art .big{font-family:'Fraunces',Georgia,serif;font-size:26px;line-height:1.3;max-width:560px;position:relative;z-index:1}
+  .hero-art .shift{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap;position:relative;z-index:1}
+  .hero-art .pill{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:600}
+  .hero-art .pill.hi{background:#fff;color:var(--accent);border-color:#fff}
+  .hero-art .arrow{font-size:20px;opacity:.8}
+  @media(max-width:600px){.hero-art{padding:26px 22px}.hero-art .big{font-size:21px}}
+
+  .tldr{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;margin:0 0 24px}
+  .tldr h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .tldr dl{display:grid;grid-template-columns:130px 1fr;gap:10px 16px}
+  .tldr dt{font-weight:600;font-size:14px}
+  .tldr dd{color:var(--muted);font-size:15.5px}
+  @media(max-width:600px){.tldr dl{grid-template-columns:1fr}.tldr dd{margin-bottom:6px}}
+
+  .glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:28px}
+  .glance div{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+  .glance b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+  .glance span{font-size:15px;font-weight:600}
+
+  .toc{background:var(--accent-light);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+  .toc h4{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .toc ol{margin:0 0 0 20px;columns:2;column-gap:32px;font-size:15px}
+  .toc li{margin-bottom:4px;break-inside:avoid}
+  .toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--accent);text-decoration:underline}
+  @media(max-width:600px){.toc ol{columns:1}}
+
+  .grid{display:grid;gap:14px;margin:16px 0}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px}
+  .card h4{font-size:16px;font-weight:600;margin-bottom:6px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .card .num{font-family:'Fraunces',Georgia,serif;font-size:14px;color:var(--accent);font-weight:600;display:block;margin-bottom:8px}
+
+  .callout{border-left:3px solid var(--accent);padding-left:24px;margin:32px 0;font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:21px;line-height:1.5}
+  @media(max-width:768px){.callout{font-size:18px}}
+
+  /* decision compare */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+  @media(max-width:640px){.ba{grid-template-columns:1fr}}
+  .ba .b{background:var(--warm)}
+  .ba .a{border-color:var(--accent);background:var(--accent-light);position:relative}
+  .ba .a::after{content:"Chosen";position:absolute;top:16px;right:18px;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .ba ul{margin-bottom:0}
+
+  /* timeline */
+  .tl{position:relative;margin:24px 0 8px;padding-left:34px}
+  .tl::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent-tint))}
+  .tl .step{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:14px;transition:.2s}
+  .tl .step:hover{border-color:var(--accent);box-shadow:0 6px 24px rgba(37,99,235,.08)}
+  .tl .step::before{content:"";position:absolute;left:-30px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+  .tl .when{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+  .tl h4{font-family:'Fraunces',Georgia,serif;font-size:20px;font-weight:600;margin:2px 0 6px}
+  .tl p{margin:0;color:var(--muted);font-size:15.5px}
+  .tl .step.open::before{background:var(--accent)}
+  .st{display:inline-block;margin-top:10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .st.done{background:#DDF3E4;color:#1F7A4D}.st.ongoing{background:#FFF1D6;color:#8A5A00}
+
+  /* diagrams */
+  figure.dia{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px 18px 14px;margin:20px 0 28px}
+  figure.dia svg{display:block;width:100%;height:auto}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:10px;text-align:center}
+
+  /* report mock */
+  .report{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:16px 0 8px}
+  .report .bar{background:var(--accent);color:#fff;padding:10px 18px;font-size:13px;font-weight:600;display:flex;justify-content:space-between}
+  .report table{width:100%;border-collapse:collapse;font-size:14px}
+  .report th{background:var(--accent-light);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);text-align:left;padding:10px 14px}
+  .report td{padding:11px 14px;border-top:1px solid var(--border);color:var(--muted)}
+  .report td b{color:var(--ink)}
+  .report .ph{display:inline-block;height:8px;border-radius:4px;background:var(--accent-tint);vertical-align:middle}
+  .report-note{font-size:13px;color:var(--muted);margin-bottom:20px}
+  .table-wrap{overflow-x:auto}
+
+  .stakes{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+  .stakes .card{text-align:left}
+  .stakes .role{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;display:block}
+  .stakes.me .card{border-color:var(--accent);background:var(--accent-light)}
+
+  .open-list{list-style:none;margin:12px 0 0}
+  .open-list li{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px 12px 44px;margin-bottom:8px;position:relative;font-size:15.5px;color:var(--muted)}
+  .open-list li::before{content:"";position:absolute;left:16px;top:17px;width:14px;height:14px;border-radius:50%;border:2px solid var(--accent)}
+  .open-list li b{color:var(--ink)}
+  .stat b{display:block;font-family:'Fraunces',Georgia,serif;font-size:34px;line-height:1.1;color:var(--accent);margin-bottom:6px;font-weight:600}
+  .stat span{color:var(--muted);font-size:14px;line-height:1.4;display:block}
+  .statrow{margin-bottom:24px}
+  .mk .card{border-top:3px solid var(--accent)}
+  .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin:18px 0}
+  .flow div{flex:1 1 150px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:14.5px;position:relative}
+  .flow div b{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+  .flow div.end{background:var(--accent);color:#fff;border-color:var(--accent)}.flow div.end b{color:#fff;opacity:.75}
+  footer{text-align:center;color:var(--muted);font-size:14px;padding:32px 16px 48px;border-top:1px solid var(--border);background:var(--surface)}
+  .cta{background:var(--ink);color:#fff;border-radius:18px;padding:30px 28px;margin:56px 0 0}
+  .cta h3{font-family:'Fraunces',Georgia,serif;font-size:24px;margin:0 0 8px}
+  .cta p{color:#CBD5E1;margin-bottom:16px}
+  .cta a{display:inline-block;background:#fff;color:var(--ink);padding:10px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
+  .cta a:hover{background:var(--accent-tint)}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a href="/">Parth Dave</a>
+  <div class="links"><a href="/">Home</a><a href="https://cal.id/parth-dave" target="_blank" rel="noopener">Book a call</a></div>
+</div></nav>
+
+<main><div class="wrap" id="top">
+<a class="back-link" href="/">&larr; Back to portfolio</a>
+<div class="tag-row"><span class="primary">Case study</span><span class="secondary">Revenue operations</span><span class="secondary">Gong · HubSpot · Sales visibility</span></div>
+<h1 class="headline">Gong rollout: from call recording to deal governance</h1>
+<p class="lede">How I took a B2B SaaS company from "should we buy a call recorder?" to a revenue system that ties customer conversations to HubSpot deals, measures whether reps actually record their meetings, and gives leadership a view of the pipeline they can trust.</p>
+
+<div class="hero-art">
+  <div class="kicker">The shift</div>
+  <div class="big">We did not want to record calls. We wanted to see the pipeline.</div>
+  <div class="shift"><span class="pill">Call recorder</span><span class="arrow">&rarr;</span><span class="pill">Deal visibility</span><span class="arrow">&rarr;</span><span class="pill hi">Revenue operations</span></div>
+</div>
+
+<div class="glance">
+  <div><b>Company</b><span>B2B SaaS, sales-led</span></div>
+  <div><b>My role</b><span>Owner, evaluation to rollout</span></div>
+  <div><b>Period</b><span>May to Dec 2026</span></div>
+  <div><b>Stack</b><span>Gong, HubSpot, data warehouse</span></div>
+</div>
+
+<div class="grid g3 statrow">
+  <div class="card stat"><b>87%</b><span>of customer meetings recorded</span></div>
+  <div class="card stat"><b>Rep level</b><span>coverage reporting, with reasons for misses</span></div>
+  <div class="card stat"><b>2 teams</b><span>using the data: sales and marketing</span></div>
+</div>
+
+<div class="tldr"><h4>The 60-second version</h4><dl>
+  <dt>Problem</dt><dd>Leadership could not see what was happening inside deals. Pipeline stages in the CRM were self-reported, customer conversations lived in people's heads, and nobody could say which meetings were recorded or reviewed.</dd>
+  <dt>Decision</dt><dd>Gong offered a short recording-only pilot. I recommended a full implementation instead, wired to our HubSpot setup and sales process, with a fixed evaluation period and an opt-out.</dd>
+  <dt>What I drove</dt><dd>Requirements, internal alignment, commercial terms, HubSpot customization, and a rep-level report on recording coverage, so adoption could be measured instead of assumed.</dd>
+  <dt>Where it stands</dt><dd>Live and in use. 87% of customer meetings are now recorded, AI is configured across meetings and deals, and the conversation data now feeds marketing as well as sales. Ownership and further automation are still open.</dd>
+</dl></div>
+
+<div class="toc"><h4>In this case study</h4><ol>
+  <li><a href="#problem">The problem</a></li>
+  <li><a href="#decision">The decision that shaped everything</a></li>
+  <li><a href="#timeline">How it unfolded</a></li>
+  <li><a href="#system">The system I designed for</a></li>
+  <li><a href="#coverage">Making adoption measurable</a></li>
+  <li><a href="#marketing">Gong as a marketing input</a></li>
+  <li><a href="#people">Who was involved</a></li>
+  <li><a href="#shows">What this shows</a></li>
+  <li><a href="#open">What is still open</a></li>
+</ol></div>
+
+<section id="problem">
+  <h2>The problem: a pipeline you have to take on trust</h2>
+  <p class="sub">Most sales teams do not have a tooling problem. They have a visibility problem that looks like a tooling problem.</p>
+  <div class="grid g3">
+    <div class="card"><span class="num">01</span><h4>Deal stages were opinions</h4><p>A deal moved forward because a rep said so. Nothing in the record showed what the customer actually said.</p></div>
+    <div class="card"><span class="num">02</span><h4>Conversations were invisible</h4><p>Objections, competitors and buying signals stayed in notes, memory or nowhere. Leadership heard them second hand.</p></div>
+    <div class="card"><span class="num">03</span><h4>CRM data was thin</h4><p>Fields were incomplete, and there was no easy way to separate internal meetings from real customer calls.</p></div>
+  </div>
+  <div class="callout">A recording tool answers "what was said." Leadership needed to answer "what is happening in this deal, and can I trust the forecast."</div>
+</section>
+
+<section id="decision">
+  <h2>The decision that shaped everything</h2>
+  <p class="sub">Gong proposed two ways to start. The choice between them mattered more than any later configuration.</p>
+  <div class="ba">
+    <div class="card b"><span class="eyebrow">Option A</span><h4>Short proof of concept</h4><ul class="clean">
+      <li>Three to four weeks</li>
+      <li>Conversation intelligence only</li>
+      <li>Basic CRM linking</li>
+      <li>Proves reps can be recorded</li>
+      <li>Says little about deal visibility, forecasting or governance</li></ul></div>
+    <div class="card a"><span class="eyebrow">Option B</span><h4>Full implementation</h4><ul class="clean">
+      <li>Configured around our sales process</li>
+      <li>HubSpot deal stages and fields mapped</li>
+      <li>Reporting requirements defined up front</li>
+      <li>Three-month evaluation with an opt-out</li>
+      <li>Tests the real business case</li></ul></div>
+  </div>
+  <p>A pilot that only records calls would have "succeeded" and told us nothing. Reps would have liked it, and the questions leadership cared about would still be open at the end. I wrote up the reasoning, took it to leadership and the sales and CRM owner, and recommended Option B.</p>
+  <p>I also negotiated the commercial structure: a three-month evaluation instead of an annual commitment, an opt-out at the end, and clarity on user-based pricing before any longer agreement. The company could test the whole idea and leave if it did not hold.</p>
+  <div class="callout">A pilot should be designed to answer your hardest question, not your easiest one.</div>
+</section>
+
+<section id="timeline">
+  <h2>How it unfolded</h2>
+  <p class="sub">Six phases, from first call with the vendor to ongoing optimization.</p>
+  <div class="tl">
+    <div class="step"><span class="when">May to June 2026</span><h4>Evaluate and frame</h4>
+      <p>Joined vendor discussions and translated our needs into requirements. Compared the two approaches, wrote the recommendation, and linked the Gong decision to the wider HubSpot transition so the two would not be built in isolation.</p><span class="st done">Complete</span></div>
+    <div class="step"><span class="when">June to July 2026</span><h4>Align and plan</h4>
+      <p>Moved from vendor evaluation to an implementation plan. Aligned leadership and the sales and CRM owner, settled scope and success criteria, and brought in an external RevOps partner to configure the platform.</p><span class="st done">Complete</span></div>
+    <div class="step"><span class="when">July to August 2026</span><h4>Implement and connect to CRM</h4>
+      <p>Raised the HubSpot requirements: how Gong data should appear on deals, deal-board and revenue-field needs, and a way to tell internal meetings from external customer conversations.</p><span class="st done">Complete</span></div>
+    <div class="step"><span class="when">August 2026</span><h4>Measure recording coverage</h4>
+      <p>Asked for something better than overall usage: a report showing, rep by rep, which meetings were recorded, which were missed, and why. Worked with the partner on automating it and on getting Gong data into our warehouse. Coverage reached 87% of customer meetings.</p><span class="st done">Complete</span></div>
+    <div class="step"><span class="when">September to October 2026</span><h4>Forecasting and AI use cases</h4>
+      <p>Extended the work to deal management, field mapping and CRM data quality. Identified uses for conversation data beyond summaries: customer intent, objections, risks and next steps captured in a structured way. AI was configured across meetings and deals.</p><span class="st done">Complete</span></div>
+    <div class="step open"><span class="when">November to December 2026</span><h4>Run and improve</h4>
+      <p>Moved to day-to-day operation: coverage, adoption, credits and usage, HubSpot data quality, leadership reporting, and clear ownership of platform administration.</p><span class="st ongoing">Ongoing</span></div>
+  </div>
+</section>
+
+<section id="system">
+  <h2>The system I designed for</h2>
+  <p class="sub">Gong sits between the conversation and the CRM. The value is in the connections, not any single tool.</p>
+  <figure class="dia">
+  <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Customer meetings flow into Gong, then into HubSpot deals, and out to a warehouse and leadership reporting.">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+    </defs>
+    <g font-family="Inter,sans-serif" font-size="13">
+      <rect x="10" y="40" width="150" height="70" rx="12" fill="#fff" stroke="#E2E8F0"/>
+      <text x="85" y="70" text-anchor="middle" font-weight="700" fill="#2563EB" font-size="10.5" letter-spacing="1">INPUT</text>
+      <text x="85" y="92" text-anchor="middle" fill="#0F172A" font-weight="600">Customer meetings</text>
+
+      <rect x="10" y="190" width="150" height="70" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="85" y="220" text-anchor="middle" font-weight="700" fill="#64748B" font-size="10.5" letter-spacing="1">FILTERED OUT</text>
+      <text x="85" y="242" text-anchor="middle" fill="#64748B" font-weight="600">Internal meetings</text>
+
+      <rect x="220" y="95" width="170" height="120" rx="14" fill="#2563EB"/>
+      <text x="305" y="132" text-anchor="middle" font-weight="700" fill="#fff" opacity=".7" font-size="10.5" letter-spacing="1">CAPTURE</text>
+      <text x="305" y="158" text-anchor="middle" fill="#fff" font-weight="700" font-size="20" font-family="Fraunces,serif">Gong</text>
+      <text x="305" y="182" text-anchor="middle" fill="#fff" opacity=".85" font-size="12">Recordings and signals</text>
+
+      <rect x="450" y="30" width="150" height="80" rx="12" fill="#EFF6FF" stroke="#2563EB"/>
+      <text x="525" y="62" text-anchor="middle" font-weight="700" fill="#2563EB" font-size="10.5" letter-spacing="1">SYSTEM OF RECORD</text>
+      <text x="525" y="86" text-anchor="middle" fill="#0F172A" font-weight="600">HubSpot deals</text>
+
+      <rect x="450" y="200" width="150" height="80" rx="12" fill="#fff" stroke="#E2E8F0"/>
+      <text x="525" y="232" text-anchor="middle" font-weight="700" fill="#2563EB" font-size="10.5" letter-spacing="1">DATA</text>
+      <text x="525" y="256" text-anchor="middle" fill="#0F172A" font-weight="600">Warehouse</text>
+
+      <rect x="650" y="110" width="100" height="100" rx="14" fill="#0F172A"/>
+      <text x="700" y="150" text-anchor="middle" font-weight="700" fill="#fff" opacity=".6" font-size="10" letter-spacing="1">OUTPUT</text>
+      <text x="700" y="172" text-anchor="middle" fill="#fff" font-weight="600">Leadership</text>
+      <text x="700" y="190" text-anchor="middle" fill="#fff" font-weight="600">view</text>
+
+      <path d="M160 75 C190 75 190 130 218 135" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+            <path d="M390 130 C420 130 420 75 448 75" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+      <path d="M390 180 C420 180 420 240 448 240" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+      <path d="M600 75 C630 75 630 140 648 145" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+      <path d="M600 240 C630 240 630 180 648 175" stroke="#2563EB" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+      <text x="85" y="283" font-size="11.5" fill="#64748B" text-anchor="middle">Tagged and kept separate</text>
+      <text x="420" y="22" font-size="11.5" fill="#64748B" text-anchor="middle">Deal fields updated</text>
+      <text x="420" y="312" font-size="11.5" fill="#64748B" text-anchor="middle">Coverage data exported</text>
+    </g>
+  </svg>
+  <figcaption>The target design. Each arrow was a requirement I had to write down and get agreed.</figcaption>
+  </figure>
+  <p>Two choices in this design carry most of the value. First, HubSpot stays the system of record, so Gong enriches deals instead of competing with the CRM. Second, internal meetings are separated from customer conversations at the start, so every report downstream is clean.</p>
+</section>
+
+<section id="coverage">
+  <h2>Making adoption measurable</h2>
+  <p class="sub">The hardest part of a sales tool is not buying it. It is knowing whether anyone is using it properly.</p>
+  <p>Gong's own dashboards showed overall usage. That hides the real question. If half of a rep's customer meetings are never recorded, the data leadership relies on is biased toward whatever happened to get captured.</p>
+  <p>So I asked for a report at the level where behavior can change: the individual rep. For every rep, how many external meetings took place, how many were recorded, which were missed, and the reason.</p>
+  <div class="report">
+    <div class="bar"><span>Recording coverage, by rep</span><span>Design of the report</span></div>
+    <div class="table-wrap"><table>
+      <tr><th>Rep</th><th>Customer meetings</th><th>Recorded</th><th>Coverage</th><th>Missed, and why</th></tr>
+      <tr><td><b>Rep A</b></td><td><span class="ph" style="width:42px"></span></td><td><span class="ph" style="width:34px"></span></td><td><span class="ph" style="width:70px"></span></td><td>Bot not admitted, no consent, link not synced</td></tr>
+      <tr><td><b>Rep B</b></td><td><span class="ph" style="width:56px"></span></td><td><span class="ph" style="width:28px"></span></td><td><span class="ph" style="width:44px"></span></td><td>Calendar event not connected</td></tr>
+      <tr><td><b>Rep C</b></td><td><span class="ph" style="width:30px"></span></td><td><span class="ph" style="width:30px"></span></td><td><span class="ph" style="width:90px"></span></td><td>None</td></tr>
+    </table></div>
+  </div>
+  <p class="report-note">Structure only. The report shape was the deliverable I specified; figures are not shown here.</p>
+  <p>The result: <b>87% of customer meetings are now recorded</b>, up from a picture nobody could see before. The remaining 13% are tracked with a reason, so the gaps are a short list to fix, not a mystery.</p>
+  <p>This turns "please remember to record" into a number a manager can act on in a one-to-one. I then worked with the implementation partner on automating it, which led to the question of getting Gong data into the company's warehouse for custom reporting. They came back with options through Gong's data export and managed services.</p>
+  <div class="callout">What gets measured at the rep level gets fixed. What is measured only in aggregate gets admired.</div>
+</section>
+
+<section id="marketing">
+  <h2>Gong as a marketing input</h2>
+  <p class="sub">Gong is a sales tool, but it holds the best market research a marketer can get: customers explaining their problems in their own words.</p>
+  <p>With 87% of customer meetings captured, marketing no longer has to guess what buyers care about or rely on a few anecdotes from sales. I use the conversation data as a standing input to three jobs.</p>
+  <div class="grid g3 mk">
+    <div class="card"><span class="num">Messaging</span><h4>Say it the way buyers say it</h4><p>Pull the exact phrases buyers use to describe their problem, then use them in copy, ads and emails instead of internal jargon.</p></div>
+    <div class="card"><span class="num">Positioning</span><h4>See what actually decides deals</h4><p>Track which objections, competitors and priorities come up, and where deals stall, then sharpen who we are for and why we win.</p></div>
+    <div class="card"><span class="num">Sales enablement</span><h4>Build assets from real calls</h4><p>Turn recurring questions and objections into battlecards, objection-handling guides, one-pagers and call snippets reps can share.</p></div>
+  </div>
+  <div class="flow">
+    <div><b>1 Capture</b>Customer meetings recorded and tagged</div>
+    <div><b>2 Find patterns</b>AI surfaces repeated objections, competitors and questions</div>
+    <div><b>3 Decide</b>Update messaging and positioning</div>
+    <div class="end"><b>4 Equip sales</b>Assets built and fed back to reps</div>
+  </div>
+  <p>The loop matters more than any single asset. Sales calls tell marketing what to say, marketing turns that into assets, and the next calls show whether those assets worked. Before Gong, that loop ran on memory and occasional conversations. Now it runs on the record.</p>
+  <div class="callout">The best positioning research is already happening every day. It just was not being heard by marketing.</div>
+</section>
+
+<section id="people">
+  <h2>Who was involved</h2>
+  <p class="sub">A cross-functional project with an outside partner. My part was the thread that connected the others.</p>
+  <div class="stakes me"><div class="card"><span class="role">Me</span><p>Requirements, vendor and partner coordination, commercial terms, CRM design input, adoption reporting, follow-through.</p></div></div>
+  <div class="stakes">
+    <div class="card"><span class="role">Leadership</span><p>Alignment and commercial decision.</p></div>
+    <div class="card"><span class="role">Sales and CRM owner</span><p>Sales process and HubSpot coordination.</p></div>
+    <div class="card"><span class="role">Gong</span><p>Platform, licensing and product support.</p></div>
+    <div class="card"><span class="role">RevOps partner</span><p>Configuration, customization and reporting.</p></div>
+    <div class="card"><span class="role">Engineering</span><p>Integrations and data access where needed.</p></div>
+  </div>
+</section>
+
+<section id="shows">
+  <h2>What this shows</h2>
+  <div class="grid g3">
+    <div class="card"><h4>Design the test to answer the real question</h4><p>I argued against an easy pilot that could not have proved the business case.</p></div>
+    <div class="card"><h4>Turn goals into requirements</h4><p>"Better visibility" became fields, filters, reports and owners that a partner could build.</p></div>
+    <div class="card"><h4>Negotiate for optionality</h4><p>A timed evaluation with an opt-out kept the company's risk small.</p></div>
+    <div class="card"><h4>Measure behavior, not logins</h4><p>Rep-level coverage exposed what aggregate usage hid.</p></div>
+    <div class="card"><h4>Respect the system of record</h4><p>Gong enriches HubSpot. It does not replace it.</p></div>
+    <div class="card"><h4>Connect sales data to marketing</h4><p>Call data became an input to messaging, positioning and enablement.</p></div>
+    <div class="card"><h4>Think past the launch</h4><p>Ownership, credits and data quality were on the list from the start.</p></div>
+  </div>
+</section>
+
+<section id="open">
+  <h2>What is still open</h2>
+  <p class="sub">A case study that only lists wins is a brochure. These are the pieces not yet finished.</p>
+  <ul class="open-list">
+    <li><b>The last 13% of meetings.</b> Each miss is tracked with a reason. Closing the gap is now a rep-by-rep conversation.</li>
+    <li><b>Coverage report automation.</b> Specified and working in part, with the warehouse route still being finalized.</li>
+    <li><b>Business outcomes.</b> Coverage and AI setup are done. The effect on win rate and cycle length needs more time before I will claim it.</li>
+    <li><b>Platform ownership.</b> Day-to-day administration needs a named owner as the rollout matures.</li>
+  </ul>
+  <div class="cta"><h3>Need a revenue system your team can trust?</h3><p>I help B2B teams choose the right tools, wire them into the CRM, and measure whether people actually use them.</p><a href="https://cal.id/parth-dave" target="_blank" rel="noopener">Book a call</a></div>
+</section>
+</div></main>
+<footer>Parth Dave &mdash; Growth &amp; GTM Marketing</footer>
+</body>
+</html>
