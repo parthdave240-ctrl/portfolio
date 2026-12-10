@@ -237,6 +237,24 @@ pre{background:#0F172A;color:#E2E8F0;border-radius:10px;padding:18px 20px;font:1
 code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:var(--accent-light);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
 pre code{background:none;padding:0;font-size:1em;overflow-wrap:normal}
 @media(max-width:700px){.cols,.lanes{grid-template-columns:1fr}.arr{transform:rotate(90deg)}.seq{flex-direction:column}.seq>div:not(:last-child)::after{content:"\2193";right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%)}.fan{grid-template-columns:1fr 1fr}.week{grid-template-columns:1fr}.day span{min-height:0}.road{grid-template-columns:1fr 1fr}.loop{margin:10px 0 0}}
+
+.voices{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.voice{grid-column:span 2;border:2px dashed #E7A9A2;border-radius:12px;padding:12px 14px;background:#FFF7F6;display:flex;flex-direction:column;gap:6px}
+.voice:nth-child(4){grid-column:2/span 2}
+.voice b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#B0382E}
+.voice q{font-size:15px;line-height:1.35;font-weight:600}
+.voice small{font-size:12px;color:var(--muted)}
+.pain{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.pain div{background:#FDECEA;border-radius:8px;padding:10px;font-size:13px;text-align:center;line-height:1.35}
+.who{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.who span{border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-size:13px;background:#fff}
+.down{text-align:center;color:var(--accent);font-size:26px;font-weight:700;line-height:1;margin:10px 0}
+.one{background:var(--accent);color:#fff;border-radius:12px;padding:16px;text-align:center}
+.one strong{display:block;font-size:18px}
+.one span{font-size:14px;opacity:.9}
+.outs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.outs div{background:var(--accent-light);border-radius:8px;padding:10px;font-size:14px;text-align:center;font-weight:600}
+@media(max-width:700px){.voices,.pain,.outs{grid-template-columns:1fr}.voice,.voice:nth-child(4){grid-column:auto}}
 </style>
 <link rel="stylesheet" href="/assets/site-nav.css?v=5">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
@@ -282,11 +300,12 @@ pre code{background:none;padding:0;font-size:1em;overflow-wrap:normal}
 <p><strong>Status:</strong> This is the design, written before the build. Where I describe what a tool can do, I checked its documentation. Where I describe how the system behaves, treat it as the plan. I will update this post with what worked and what did not.</p>
 <div class="toc"><h4>On this page</h4><ol><li><a href="#the-problem">The problem</a></li><li><a href="#what-we-are-building">What we are building</a></li><li><a href="#what-you-need">What you need</a></li><li><a href="#the-repo-structure">The repo structure</a></li><li><a href="#claude-md-the-rules">CLAUDE.md: the rules</a></li><li><a href="#part-1-the-foundations">Part 1: the foundations</a></li><li><a href="#part-2-connect-gong-and-hubspot">Part 2: connect Gong and HubSpot</a></li><li><a href="#part-3-turn-conversations-into-insight">Part 3: turn conversations into insight</a></li><li><a href="#part-4-sales-enablement">Part 4: sales enablement</a></li><li><a href="#part-5-signals-from-the-web-that-keep-the-documents-current">Part 5: signals from the web that keep the documents current</a></li><li><a href="#part-6-one-change-every-material">Part 6: one change, every material</a></li><li><a href="#part-7-email">Part 7: email</a></li><li><a href="#turn-the-workflows-into-skills">Turn the workflows into skills</a></li><li><a href="#guardrails">Guardrails</a></li><li><a href="#the-weekly-rhythm">The weekly rhythm</a></li><li><a href="#how-to-know-it-is-working">How to know it is working</a></li><li><a href="#build-it-in-this-order">Build it in this order</a></li><li><a href="#mistakes-to-avoid">Mistakes to avoid</a></li><li><a href="#questions">Questions</a></li></ol></div>
 <h2 id="the-problem">The problem</h2>
-<p>Most product marketing lives in documents that were right on the day they were written.</p>
-<p>The positioning deck came out of a workshop. The battle card was built when a competitor had a different price. The objection document has six objections, and sales hears twelve. Meanwhile the real evidence is sitting in call recordings and CRM records that nobody has time to read.</p>
-<p>So three things happen:</p>
-<ul><li>Marketing writes in one language and buyers speak another.</li><li>Sales builds their own slides and answers, one rep at a time.</li><li>Nobody can say why a message changed, or whether it should have.</li></ul>
-<p>AI makes this worse if you use it without a source of truth. Every chat starts from nothing, so you get fluent, generic copy. The fix is not a better prompt. It is a place where your decisions are written down, evidence flowing into that place, and a person approving what changes.</p>
+<p>I think the hardest part of product marketing right now is staying close to the customer. Not writing the message, but understanding the person it is for.</p>
+<p>In most organizations that understanding has no structure. A sales rep has some of it. Product has another piece. Customer success has a third. Each is real, none is complete, and nobody puts them together.</p>
+<div class="viz"><div class="cap">Today: five versions of the customer</div><div class="voices"><div class="voice"><b>Sales rep</b><q>They think we are too expensive.</q><small>Lives in: memory, call notes</small></div><div class="voice"><b>Product</b><q>They need more integrations.</q><small>Lives in: the roadmap tool</small></div><div class="voice"><b>Customer success</b><q>Onboarding is where they struggle.</q><small>Lives in: tickets, chat threads</small></div><div class="voice"><b>Marketing</b><q>They care most about speed.</q><small>Lives in: an old persona deck</small></div><div class="voice"><b>Leadership</b><q>We should move upmarket.</q><small>Lives in: the last big deal</small></div></div><div class="pain"><div>No single place</div><div>No way to tell a pattern from one opinion</div><div>The loudest voice sets the message</div></div><p class="foot">Illustrative quotes</p></div>
+<p>So positioning gets built on whichever piece was in the room. Sales builds their own slides, one rep at a time, and nobody can say why a message changed.</p>
+<p>AI does not fix this on its own. Give it no shared source of truth and it writes fluent, generic copy faster. The fix is one place where every insight lands, gets counted and turns into decisions.</p>
+<div class="viz"><div class="cap">With the system: one view of the customer</div><div class="who"><span>Sales calls</span><span>Product notes</span><span>Support tickets</span><span>Customer success</span><span>Marketing</span><span>Leadership</span></div><div class="down">&darr;</div><div class="one"><strong>One customer view in the repo</strong><span>Every insight has a source, a segment, a count and a linked deal</span></div><div class="down">&darr;</div><div class="outs"><div>Positioning</div><div>Messaging</div><div>Sales material</div></div></div>
 <h2 id="what-we-are-building">What we are building</h2>
 <p>A Git repository that Claude reads before it does any product marketing work. It holds your decisions as plain files. It pulls evidence from your call recorder and CRM. It produces the materials sales uses. It watches the web for what companies and competitors launch, and keeps its documents current. Every change to a decision is reviewed.</p>
 <div class="viz"><div class="cap">The whole system</div><div class="cols"><div class="col"><h5>Evidence in</h5><div class="chip">Gong<small>calls and emails</small></div><div class="chip">HubSpot<small>deals and outcomes</small></div><div class="chip">Web signals<small>launches, hiring, funding</small></div><div class="chip">Competitors<small>pages, pricing, reviews</small></div></div><div class="arr">&rarr;</div><div class="hub"><h5>The repo + Claude</h5><div>1. Foundations: ICP to voice</div><div>2. Call insights and win/loss</div><div>3. Signals and competitors</div><div>4. Review before decisions change</div></div><div class="arr">&rarr;</div><div class="col"><h5>Materials out</h5><div class="chip">Battle cards<small>and objection handling</small></div><div class="chip">One-pagers<small>and discovery questions</small></div><div class="chip">Email sequences<small>by segment</small></div><div class="chip">Website copy<small>and sales notes</small></div></div></div><div class="loop">&#8635; Win/loss, replies and rep feedback flow back in</div></div>
@@ -307,6 +326,7 @@ pre code{background:none;padding:0;font-size:1em;overflow-wrap:normal}
 │   └── brand-voice.md
 ├── insights/
 │   ├── calls/                 one short summary per call
+│   ├── field-notes/           input from product, support, success, sales
 │   ├── themes.md              patterns across calls
 │   ├── win-loss.md
 │   └── voice-of-customer.md   approved phrases buyers use
@@ -440,6 +460,17 @@ stage: discovery | demo | proposal | closed
 <h3 id="step-4-propose-changes">Step 4: propose changes</h3>
 <p>When a theme crosses the bar, Claude opens a pull request against the foundations. The description says what changes, which calls support it, and what would prove it wrong. You approve, edit or reject.</p>
 <p>This step is the point of the whole system. Positioning stops being an annual workshop and becomes a reviewed change with evidence attached.</p>
+<h3 id="beyond-calls-collect-what-every-team-knows">Beyond calls: collect what every team knows</h3>
+<p>Calls are the biggest source, not the only one. Product, support, customer success and leadership each add notes in one short, fixed shape:</p>
+<pre><code>---
+date: &lt;date&gt;
+from: sales | product | support | success | marketing | leadership
+account or segment: &lt;name&gt;
+---
+## What the customer said or did
+## Where I saw it
+## My interpretation</code></pre>
+<p>The last two lines keep evidence and opinion apart. Make adding a note take two minutes, from a form or a chat message, or people will not do it. The weekly run counts these notes alongside call summaries, with the same bar for a pattern.</p>
 <h2 id="part-4-sales-enablement">Part 4: sales enablement</h2>
 <p>Everything here is generated from the foundations and insights, so it stays consistent. Keep each piece short enough to use during a call.</p>
 <h3 id="objection-handling">Objection handling</h3>
