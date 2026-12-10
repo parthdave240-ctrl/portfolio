@@ -113,6 +113,16 @@ mark{background:linear-gradient(transparent 62%,rgba(232,73,43,.32) 62%);color:i
 .egg{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
 .drop{position:fixed;top:-60px;left:0;pointer-events:none;z-index:300}
 .drop svg{display:block;width:100%;height:100%}
+.topics{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.topics li{background:#fff;padding:24px 22px 26px;box-shadow:0 12px 28px rgba(22,20,18,.12);transform:rotate(-1.5deg);transition:transform .25s}
+.topics li:nth-child(even){transform:rotate(1.5deg)}.topics li:hover{transform:rotate(0) translateY(-6px)}
+.topics b{display:block;font:700 27px/1.15 'Space Grotesk',system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:12px}
+.topics s{text-decoration-color:var(--hot);text-decoration-thickness:4px}
+.topics span{display:block;font:italic 18px/1.45 Georgia,serif}
+.topics li.no{background:var(--ink);color:var(--paper)}
+.topics li.no::before{content:"Avoid";display:inline-block;font:700 11px 'Inter',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--hot);color:#fff;padding:4px 10px;border-radius:999px;margin-bottom:12px}
+@media(max-width:900px){.topics{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.topics{grid-template-columns:1fr}}
 footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:14px}
 @media(max-width:800px){.hero .w{grid-template-columns:1fr}section{padding:60px 0}.hero{padding:40px 0 64px}.photo{max-width:290px}.school li{grid-template-columns:1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -174,6 +184,16 @@ footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:
     <figure class="polaroid"><img src="/assets/img/about-working.jpg" alt="Parth Dave working on a laptop in an office" loading="lazy" width="800" height="954"><figcaption>10+ years of experience. Exactly one photo of me working.</figcaption></figure>
   </div>
   </div>
+</div></section>
+<section class="silence"><div class="w">
+  <h2>If there is an <em>awkward silence</em></h2>
+  <p class="lead">Talk to me about any of these.</p>
+  <ul class="topics">
+    <li><b>The Office</b><span>Bring a favorite episode. We are sorted for an hour.</span></li>
+    <li><b><s>Fight Club</s></b><span>Wait. No. We do not talk about it.</span></li>
+    <li><b>The last football game</b><span>Even if your team lost. I will be gentle.</span></li>
+    <li class="no"><b>The weather</b><span>Please no. We can both see the window.</span></li>
+  </ul>
 </div></section>
 <section class="travel"><div class="w">
   <h2>Places I have <em>been</em></h2>
