@@ -108,6 +108,17 @@ mark{background:linear-gradient(transparent 62%,rgba(232,73,43,.32) 62%);color:i
 .end .w{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:center;text-align:left}
 .end .gig{justify-self:center}.end .ask p{margin:0 0 30px}
 @media(max-width:800px){.end .w{grid-template-columns:1fr;gap:44px;text-align:center}.end .ask p{margin:0 auto 30px}}
+.hud{position:absolute;top:18px;font:700 12px 'Inter',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);pointer-events:none;text-align:left}
+.hud b{display:block;font:700 28px/1.2 'Space Grotesk',system-ui,sans-serif;letter-spacing:0}.hl{left:20px}.hr{right:20px;text-align:right}
+.board{max-width:420px;margin:34px auto 0;text-align:left}
+.board h3{font:italic 400 24px Georgia,serif;margin-bottom:8px;text-align:center}
+.board ol{list-style:none;counter-reset:r}
+.board li{counter-increment:r;display:flex;gap:14px;align-items:baseline;padding:9px 4px;border-top:1px solid rgba(246,241,231,.22)}
+.board li::before{content:counter(r);width:18px;color:var(--hot);font-weight:700}
+.board li span{margin-left:auto;font-size:14px;opacity:.7}.board li.new b{color:var(--hot)}
+.board .saved{margin:12px 0 0;font-size:13px;opacity:.65;text-align:center}
+#clear{display:block;margin:10px auto 0;background:none;border:0;color:var(--paper);text-decoration:underline;cursor:pointer;font:13px 'Inter',system-ui,sans-serif}
+#clear[hidden]{display:none}
 footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:14px}
 @media(max-width:800px){.hero .w{grid-template-columns:1fr}section{padding:60px 0}.hero{padding:40px 0 64px}.photo{max-width:290px}.school li{grid-template-columns:1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -185,8 +196,9 @@ footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:
 </div></section>
 <section><div class="w"><h2>Where I <em>studied</em></h2><ul class="school"><li><span class="where">DAIICT</span><span class="what">B.Tech in Information and Communication Technology. Where I learned how things are built.</span></li><li><span class="where">MDI Gurgaon</span><span class="what">MBA. Where I learned how a business actually runs.</span></li><li><span class="where">ESCP</span><span class="what">ESCP Business School. Where the classroom got a lot more international.</span></li><li><span class="where">Today</span><span class="what">GTM operator. 10+ years of building revenue engines, hands in the work.</span></li></ul></div></section>
 <section class="game" id="play"><div class="w"><h2>Keepy-<em>uppy</em></h2><p>Let us be honest, we are all distracted anyway. Might as well be distracted together.</p>
-  <div class="pitch"><div class="score" aria-live="polite"><span id="n">0</span><small>touches</small></div><button id="ball" type="button" aria-label="Kick the ball"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#161412" stroke-width="5"/><path d="M50 30l19 14-7 22H38l-7-22z" fill="#161412"/><path d="M50 30V4M69 44l24-9M62 66l16 22M38 66L22 88M31 44L7 35" stroke="#161412" stroke-width="5"/></svg></button></div>
-  <p id="msg" aria-live="polite">Tap the ball to start.</p></div></section>
+  <div class="pitch"><div class="score" aria-live="polite"><span id="n">0</span><small>touches</small></div><div class="hud hl">Level <b id="lvl">1</b></div><div class="hud hr">Best <b id="best">0</b></div><button id="ball" type="button" aria-label="Kick the ball"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#161412" stroke-width="5"/><path d="M50 30l19 14-7 22H38l-7-22z" fill="#161412"/><path d="M50 30V4M69 44l24-9M62 66l16 22M38 66L22 88M31 44L7 35" stroke="#161412" stroke-width="5"/></svg></button></div>
+  <p id="msg" aria-live="polite">Tap the ball to start. It speeds up every 5 touches.</p>
+  <div class="board"><h3>Your best five</h3><ol id="board"></ol><p class="saved">Saved only in this browser.</p><button type="button" id="clear" hidden>Clear my scores</button></div></div></section>
 <section class="end"><div class="w">
   <div class="photo gig"><figure class="polaroid"><img src="/assets/img/travel/concert.jpg" alt="Parth Dave with friends at a concert" loading="lazy" width="825" height="1100"><figcaption>Proof that I do leave my laptop.</figcaption></figure></div>
   <div class="ask"><h2>Got a spot on <em>your squad?</em></h2><p>If you like people who pitch in, own the result and enjoy the people around them, we will get along.</p>
@@ -195,18 +207,40 @@ footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:
 </main>
 <footer>Parth Dave &middot; Growth and GTM &middot; <a href="https://www.instagram.com/paarth_dave/" target="_blank" rel="noopener" style="color:inherit">@paarth_dave</a></footer>
 <script>
-(function(){var p=document.querySelector('.pitch'),b=document.getElementById('ball'),s=document.getElementById('n'),m=document.getElementById('msg');
-var x,y,vx=0,vy=0,n=0,best=0,live=false,t=null;
+(function(){var p=document.querySelector('.pitch'),b=document.getElementById('ball'),s=document.getElementById('n'),m=document.getElementById('msg'),
+lvl=document.getElementById('lvl'),bestEl=document.getElementById('best'),board=document.getElementById('board'),clear=document.getElementById('clear');
+var KEY='pd-keepy-uppy',x,y,vx=0,vy=0,n=0,speed=1,live=false,t=null,last=-1;
+var scores=[];try{scores=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+scores=Array.isArray(scores)?scores.filter(function(r){return r&&typeof r.s==='number'}).slice(0,5):[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(scores))}catch(e){}}
+function show(hit){board.textContent='';
+for(var i=0;i<5;i++){var li=document.createElement('li'),r=scores[i],a=document.createElement('b'),d=document.createElement('span');
+a.textContent=r?r.s+(r.s===1?' touch':' touches'):'-';d.textContent=r?String(r.d||''):'open spot';if(r&&r===hit)li.className='new';li.appendChild(a);li.appendChild(d);board.appendChild(li)}
+bestEl.textContent=scores[0]?scores[0].s:0;clear.hidden=!scores.length}
+var MISS={low:['The ball would like a word.','That was a warm-up. Surely.','Gravity: 1. You: not much more.','Even the goalkeeper looked away.'],
+mid:['So close. And by close I mean not very.','VAR checked it. You still dropped it.','So much promise. So little ball.','Your meeting starts in two minutes anyway.'],
+high:['Respectable. I would pass to you.','The scouts are calling. Quietly.','Go tell someone. Anyone.','Your calendar says "focus time". Sure.']};
+function pickLine(k){var i;do{i=Math.floor(Math.random()*MISS[k].length)}while(i===last);last=i;return MISS[k][i]}
 function rest(){x=(p.clientWidth-86)/2;y=p.clientHeight-146;draw()}
 function draw(){b.style.transform='translate('+x+'px,'+y+'px) rotate('+(x*2)+'deg)'}
-function kick(dir){vy=-9.5;vx=dir;n++;s.textContent=n;m.textContent=n<3?'Your inbox can wait.':n<8?'Nobody tell your boss.':n<15?'That meeting could have been an email anyway.':'Officially the most productive thing you did today.';if(!live){live=true;t=null;requestAnimationFrame(step)}}
-function step(now){var k=t?Math.min((now-t)/16.7,3):1;t=now;vy+=.32*k;x+=vx*k;y+=vy*k;var W=p.clientWidth-86,floor=p.clientHeight-96;
+function level(){return Math.min(1+Math.floor(n/5),9)}
+function kick(dir){n++;s.textContent=n;var l=level();speed=1+(l-1)*.14;lvl.textContent=l;
+/* same height every kick, less time to react as the level rises */
+vy=-9.5*Math.sqrt(speed);vx=dir*speed;
+m.textContent=n%5===0&&l<10?'Level '+l+'. Faster now.':n<3?'Your inbox can wait.':n<8?'Nobody tell your boss.':n<15?'That meeting could have been an email anyway.':'Officially the most productive thing you did today.';
+if(!live){live=true;t=null;requestAnimationFrame(step)}}
+function over(){live=false;var prev=scores[0]?scores[0].s:0,rec={s:n,d:new Date().toLocaleDateString(undefined,{day:'numeric',month:'short'})};
+scores.push(rec);scores.sort(function(a,c){return c.s-a.s});scores=scores.slice(0,5);save();show(rec);
+m.textContent='Dropped at '+n+'. '+(n>prev&&prev>0?'New personal best. Frame it.':pickLine(n<4?'low':n<12?'mid':'high'));
+n=0;speed=1;s.textContent=0;lvl.textContent=1;rest()}
+function step(now){var k=t?Math.min((now-t)/16.7,3):1;t=now;vy+=.32*speed*k;x+=vx*k;y+=vy*k;var W=p.clientWidth-86,floor=p.clientHeight-96;
 if(x<0){x=0;vx=-vx}if(x>W){x=W;vx=-vx}if(y<0){y=0;vy=0}
-if(y>floor){live=false;best=Math.max(best,n);m.textContent='Dropped at '+n+'. Best: '+best+'. One more, then back to work. Promise.';n=0;rest();return}
+if(y>floor&&vy>0){over();return}
 draw();requestAnimationFrame(step)}
 b.addEventListener('pointerdown',function(e){e.preventDefault();var r=b.getBoundingClientRect();kick((r.left+43-e.clientX)/8+(Math.random()*2-1))});
-b.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();kick(Math.random()*5-2.5)}});
-window.addEventListener('resize',function(){if(!live)rest()});rest()})();
+b.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)kick(Math.random()*5-2.5)}});
+clear.onclick=function(){scores=[];save();show()};
+window.addEventListener('resize',function(){if(!live)rest()});show();rest()})();
 </script>
 
 <script>
