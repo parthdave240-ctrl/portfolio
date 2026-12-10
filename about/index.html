@@ -105,6 +105,9 @@ mark{background:linear-gradient(transparent 62%,rgba(232,73,43,.32) 62%);color:i
 .gig{max-width:310px}.gig .polaroid img{aspect-ratio:3/4;height:auto}
 #map .v[data-c=vietnam]{fill:#F2B8AB}#map .v[data-c=vietnam]:hover,#map .v[data-c=vietnam].on{fill:var(--ink)}
 .chip[data-c=vietnam]{border-style:dashed}
+.end .w{display:grid;grid-template-columns:1fr 1.5fr;gap:64px;align-items:center;text-align:left}
+.end .gig{justify-self:center}.end .ask p{margin:0 0 30px}
+@media(max-width:800px){.end .w{grid-template-columns:1fr;gap:44px;text-align:center}.end .ask p{margin:0 auto 30px}}
 footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:14px}
 @media(max-width:800px){.hero .w{grid-template-columns:1fr}section{padding:60px 0}.hero{padding:40px 0 64px}.photo{max-width:290px}.school li{grid-template-columns:1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -165,7 +168,6 @@ footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:
   <div class="photo work"><span class="tape"></span>
     <figure class="polaroid"><img src="/assets/img/about-working.jpg" alt="Parth Dave working on a laptop in an office" loading="lazy" width="800" height="954"><figcaption>10+ years of experience. Exactly one photo of me working.</figcaption></figure>
   </div>
-  <div class="photo gig"><figure class="polaroid"><img src="/assets/img/travel/concert.jpg" alt="Parth Dave with friends at a concert" loading="lazy" width="825" height="1100"><figcaption>Proof that I do leave my laptop.</figcaption></figure></div>
   </div>
 </div></section>
 <section class="travel"><div class="w">
@@ -185,8 +187,11 @@ footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:
 <section class="game" id="play"><div class="w"><h2>Keepy-<em>uppy</em></h2><p>Let us be honest, we are all distracted anyway. Might as well be distracted together.</p>
   <div class="pitch"><div class="score" aria-live="polite"><span id="n">0</span><small>touches</small></div><button id="ball" type="button" aria-label="Kick the ball"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#161412" stroke-width="5"/><path d="M50 30l19 14-7 22H38l-7-22z" fill="#161412"/><path d="M50 30V4M69 44l24-9M62 66l16 22M38 66L22 88M31 44L7 35" stroke="#161412" stroke-width="5"/></svg></button></div>
   <p id="msg" aria-live="polite">Tap the ball to start.</p></div></section>
-<section class="end"><div class="w"><h2>Got a spot on <em>your squad?</em></h2><p>If you like people who pitch in, own the result and enjoy the people around them, we will get along.</p>
-  <a class="btn hot" href="https://cal.id/parth-dave" target="_blank" rel="noopener">Book a call</a><a class="btn" href="https://www.linkedin.com/in/parth-dave20" target="_blank" rel="noopener">Find me on LinkedIn</a><a class="btn" href="https://www.instagram.com/paarth_dave/" target="_blank" rel="noopener">Instagram</a><a class="btn" href="/case-studies/">See my work</a></div></section>
+<section class="end"><div class="w">
+  <div class="photo gig"><figure class="polaroid"><img src="/assets/img/travel/concert.jpg" alt="Parth Dave with friends at a concert" loading="lazy" width="825" height="1100"><figcaption>Proof that I do leave my laptop.</figcaption></figure></div>
+  <div class="ask"><h2>Got a spot on <em>your squad?</em></h2><p>If you like people who pitch in, own the result and enjoy the people around them, we will get along.</p>
+  <a class="btn hot" href="https://cal.id/parth-dave" target="_blank" rel="noopener">Book a call</a><a class="btn" href="https://www.linkedin.com/in/parth-dave20" target="_blank" rel="noopener">Find me on LinkedIn</a><a class="btn" href="https://www.instagram.com/paarth_dave/" target="_blank" rel="noopener">Instagram</a><a class="btn" href="/case-studies/">See my work</a></div>
+</div></section>
 </main>
 <footer>Parth Dave &middot; Growth and GTM &middot; <a href="https://www.instagram.com/paarth_dave/" target="_blank" rel="noopener" style="color:inherit">@paarth_dave</a></footer>
 <script>
