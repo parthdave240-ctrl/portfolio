@@ -110,6 +110,9 @@ mark{background:linear-gradient(transparent 62%,rgba(232,73,43,.32) 62%);color:i
 @media(max-width:800px){.end .w{grid-template-columns:1fr;gap:44px;text-align:center}.end .ask p{margin:0 auto 30px}}
 .hud{position:absolute;top:18px;font:700 12px 'Inter',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);pointer-events:none;text-align:left}
 .hud b{display:block;font:700 28px/1.2 'Space Grotesk',system-ui,sans-serif;letter-spacing:0}.hl{left:20px}.hr{right:20px;text-align:right}
+.egg{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.drop{position:fixed;top:-60px;left:0;pointer-events:none;z-index:300}
+.drop svg{display:block;width:100%;height:100%}
 footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:14px}
 @media(max-width:800px){.hero .w{grid-template-columns:1fr}section{padding:60px 0}.hero{padding:40px 0 64px}.photo{max-width:290px}.school li{grid-template-columns:1fr;gap:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
@@ -151,7 +154,7 @@ footer{border-top:2px solid var(--ink);text-align:center;padding:26px;font-size:
     <a class="btn hot" href="https://cal.id/parth-dave" target="_blank" rel="noopener">Put me in, coach</a><a class="btn" href="#play">Play a game first</a>
   </div>
   <div class="photo"><span class="tape"></span>
-    <figure class="polaroid"><img src="/assets/img/about-mosque.jpg" alt="Parth Dave in front of the Sheikh Zayed Grand Mosque"><figcaption>Wore white to a white building. Rookie mistake.</figcaption></figure>
+    <figure class="polaroid"><button type="button" class="egg" id="egg"><img src="/assets/img/about-mosque.jpg" alt="Parth Dave in front of the Sheikh Zayed Grand Mosque"></button><figcaption>Wore white to a white building. Rookie mistake.</figcaption></figure>
   </div>
 </div></section>
 <section class="story"><div class="w">
@@ -252,6 +255,19 @@ svg.addEventListener('click',function(e){var c=e.target.dataset.c;if(c)pick(c)})
 document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){pick(b.dataset.c)}});
 document.querySelectorAll('.views button').forEach(function(b){b.onclick=function(){zoom(b.dataset.v)}});
 window.addEventListener('resize',draw);draw()})();
+</script>
+<script>
+(function(){var egg=document.getElementById('egg'),fig=egg.closest('figure'),cap=fig.querySelector('figcaption'),ball=document.querySelector('#ball').innerHTML,
+first=cap.textContent,lines=['You found the secret. I am as surprised as you.','Still clicking? We would get along.','Fine. You are officially on the squad.'],n=0,timer;
+var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+egg.addEventListener('click',function(){cap.textContent=lines[n++%lines.length];cap.setAttribute('role','status');
+clearTimeout(timer);timer=setTimeout(function(){cap.textContent=first},5000);
+if(calm||!egg.animate)return;
+fig.animate([{transform:'rotate(3deg)'},{transform:'rotate(363deg)'}],{duration:800,easing:'cubic-bezier(.3,.7,.3,1)'});
+for(var i=0;i<28;i++){var d=document.createElement('span'),size=18+Math.random()*30;d.className='drop';d.setAttribute('aria-hidden','true');d.innerHTML=ball;
+d.style.width=d.style.height=size+'px';d.style.left=Math.random()*(document.documentElement.clientWidth-size)+'px';document.body.appendChild(d);
+var a=d.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY('+(innerHeight+120)+'px) rotate('+(Math.random()*900-450)+'deg)'}],{duration:1400+Math.random()*1400,delay:Math.random()*600,easing:'cubic-bezier(.4,0,.9,.7)',fill:'backwards'});
+a.onfinish=(function(el){return function(){el.remove()}})(d)}})})();
 </script>
 </body>
 </html>
